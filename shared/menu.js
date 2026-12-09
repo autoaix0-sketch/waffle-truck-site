@@ -10,8 +10,8 @@ export const formulas = {
     { name: 'Menu Gourmand', price: '15,90 €', detail: 'Menu + dessert + café', star: true },
   ],
   ovni: [
-    { name: 'Seul', price: '9,90 €', detail: 'OVNI uniquement' },
-    { name: 'Menu', price: '13,90 €', detail: 'OVNI + frites + boisson' },
+    { name: 'Seul', price: '9,90 €', detail: 'Le burger seul' },
+    { name: 'Menu', price: '13,90 €', detail: 'Burger + frites + boisson' },
     { name: 'Menu Gourmand', price: '16,90 €', detail: 'Menu + dessert + café', star: true },
   ],
   dessertChoice: 'Dessert au choix : crêpe Nutella, beignet ou coupe de glaces',
@@ -26,7 +26,7 @@ export const sandwiches = {
     { name: 'Kebab', desc: '', img: 'cut/kebab.webp' },
     { name: 'Poulet BBQ', desc: 'Sauce barbecue, salade, tomate, oignon', img: 'cut/poulet-bbq.webp' },
   ],
-  kids: { name: 'Menu Enfant', price: '4 €', desc: 'Nuggets + frites + boisson' },
+  kids: { name: 'Menu Enfant', price: '4 €', desc: 'Nuggets + frites + boisson + compote' },
 }
 
 export const ovnis = [
@@ -40,7 +40,7 @@ export const ovnisHiver = {
     { name: 'Le Raclette', desc: 'Raclette fumée', img: 'cut/raclette.webp' },
     { name: 'Le Savoyard', desc: 'Reblochon de Savoie', img: 'cut/savoyard.webp' },
   ],
-  menuComplet: { price: '14,50 €', detail: 'OVNI + frites + boisson froide + une boisson chaude au choix : expresso, allongé ou chocolat chaud' },
+  menuComplet: { price: '14,50 €', detail: 'Burger + frites + boisson froide + une boisson chaude au choix : expresso, allongé ou chocolat chaud' },
   areaExpress: { price: '9,90 €', detail: 'Sandwich + frites' },
 }
 
@@ -115,5 +115,14 @@ export const boissonsFroides = [
   { name: 'Citronnades', items: 'Citron · Fraise · Framboise', prices: [['Petit 35 cl', '5,00 €'], ['Grand 75 cl', '7,00 €']], img: 'cut/citronnade-3.webp' },
   { name: 'Thés glacés', items: 'Pêche · Passion · Mangue', prices: [['Petit 35 cl', '4,50 €'], ['Grand 75 cl', '6,00 €']], img: 'cut/the-glace-1.webp' },
 ]
+
+// Beer, added 9 Dec 2026 (new TV menu v10). Kept apart from boissonsFroides so Demos 01/03 and the old TV builds
+// do not change. The prices are kiosk prices for the TVs only: Demo 2 never shows them.
+export const biere = {
+  name: 'Bière Leffe',
+  desc: 'bière fraîche',
+  formats: [{ size: '25 cl', price: '4,00 €' }, { size: '50 cl', price: '8,00 €' }],
+  mention: 'L’abus d’alcool est dangereux pour la santé, à consommer avec modération.',
+}
 
 export const euro = (n) => n.toFixed(2).replace('.', ',') + ' €'

@@ -1,13 +1,14 @@
 import { gsap, ScrollTrigger, reduced, isPhone, smoothScroll, split, reveals, counters, magnetic, img } from '../shared/motion.js'
 import { fillInfo } from '../shared/render.js'
 import { info, favoris, surUber } from '../shared/info.js'
-import { formulas, sandwiches, ovnis, ovnisHiver, bubbleWaffle, desserts, glaces, boissonsChaudes, bubbleTea, boissonsFroides } from '../shared/menu.js'
+import { formulas, sandwiches, ovnis, ovnisHiver, bubbleWaffle, desserts, glaces, boissonsChaudes, bubbleTea, boissonsFroides, biere } from '../shared/menu.js'
 
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 // No prices on this site (KOS, 26 Nov 2026): orders go through Uber Eats. Prices stay in shared/menu.js for the TVs.
-const row = (name, sub = '', best = '') =>
-  `<li><span>${name}${best ? `<span class="best">${best}</span>` : ''}${sub ? `<small>${sub}</small>` : ''}</span></li>`
+// thumb (optional): a small photo at the end of the row (9 Dec 2026: beignets, menu enfant)
+const row = (name, sub = '', best = '', thumb = '') =>
+  `<li${thumb ? ' class="has-thumb"' : ''}><span>${name}${best ? `<span class="best">${best}</span>` : ''}${sub ? `<small>${sub}</small>` : ''}</span>${thumb}</li>`
 const fbox = (list) => `<div class="fbox">${list.map((f) => `<div class="${f.star ? 'star' : ''}"><b>${f.name}</b>${f.detail}</div>`).join('')}</div>`
 const order = (txt = 'Commander sur Uber Eats') => `<a class="panel-order btn btn-uber btn-sm" data-uber target="_blank" rel="noopener">${txt}</a>`
 
@@ -151,28 +152,29 @@ cups()
 const P = []
 P.push(`<article class="panel"><div class="art">${img('photo/ue-crousty-frites.webp', 'Crousty frites : frites maison, poulet crousty, sauce cheddar et sauce blanche', 'art-photo')}</div><div>
   <h3>La pause qui croustille</h3><p class="sub">Bowls &amp; sandwichs</p>
-  <ul class="mlist">${sandwiches.bowls.map((b) => row(b.name, b.note)).join('')}${sandwiches.items.map((s) => row(s.name, s.desc)).join('')}${row(sandwiches.kids.name, sandwiches.kids.desc)}</ul>
+  <ul class="mlist">${sandwiches.bowls.map((b) => row(b.name, b.note)).join('')}${sandwiches.items.map((s) => row(s.name, s.desc)).join('')}${row(sandwiches.kids.name, sandwiches.kids.desc, '', img('cut/menu-enfant.webp', 'Menu enfant : nuggets, frites, ketchup et boisson', 'thumb'))}</ul>
   <h4>Kebab ou Poulet BBQ en formule</h4>${fbox(formulas.sandwich)}<p class="note">${formulas.dessertChoice}</p>${order()}</div></article>`)
-P.push(`<article class="panel"><div class="art"><div class="duo">${img('cut/area-51.webp', 'OVNI Area 51')}${img('cut/comete.webp', 'OVNI Comète')}</div></div><div>
-  <h3>Les OVNI</h3><p class="sub">Les burgers venus d'ailleurs · pain pressé</p>
+P.push(`<article class="panel"><div class="art"><div class="duo">${img('cut/area-51.webp', 'Burger pressé Area 51')}${img('cut/comete.webp', 'Burger pressé Comète')}</div></div><div>
+  <h3>Burgers pressés</h3><p class="sub">Les burgers venus d'ailleurs · pain pressé</p>
   <ul class="mlist">${ovnis.map((o) => row(o.name, o.desc)).join('')}</ul>${fbox(formulas.ovni)}
   <h4>OVNI d'hiver</h4><ul class="mlist">${ovnisHiver.items.map((o) => row(o.name, o.desc)).join('')}${row('Menu Complet', ovnisHiver.menuComplet.detail)}${row('Area Express', ovnisHiver.areaExpress.detail)}</ul>${order()}</div></article>`)
 P.push(`<article class="panel"><div class="art"><div class="duo">${img('cut/sticker/churros.webp', 'Churros et sauce chocolat')}${img('cut/sticker/crepe-nutella.webp', 'Crêpe Nutella')}</div></div><div>
   <h3>La pause ultra gourmande</h3><p class="sub">Waffles, churros, crêpes et beignets</p>
-  <ul class="mlist">${row('Bubble Waffle', 'Base nature, chocolat ou matcha, à composer')}${desserts.churros.map((c) => row(c.name)).join('')}${desserts.crepes.map((c) => row(c.name)).join('')}${row('Beignet', desserts.beignets.flavours.join(' · '))}${row('La Pause Café', desserts.pauseCafe.detail)}</ul>
+  <ul class="mlist">${row('Bubble Waffle', 'Base nature, chocolat ou matcha, à composer')}${desserts.churros.map((c) => row(c.name)).join('')}${desserts.crepes.map((c) => row(c.name)).join('')}${row('Beignet', desserts.beignets.flavours.join(' · '), '', img('cut/beignets-v10.webp', 'Deux beignets, au Nutella et à l’abricot', 'thumb thumb-wide'))}${row('La Pause Café', desserts.pauseCafe.detail)}</ul>
   <p class="note">Suppléments au choix : Chantilly, Bueno, Banane</p>${order()}</div></article>`)
 P.push(`<article class="panel"><div class="art"><div class="duo">${img('cut/dame-blanche.webp', 'Dame blanche')}${img('cut/fraise-melba.webp', 'Fraise Melba')}</div></div><div>
   <h3>Glaces</h3><p class="sub">${glaces.parfums.join(' · ')}</p>
   <ul class="mlist">${row('Boules de glace', '1, 2 ou 3 boules, les parfums de ton choix')}</ul>
   <h4>Coupes les plus vendues</h4><ul class="mlist cols">${glaces.coupes.map((c) => row(c.name, c.desc)).join('')}</ul><p class="note">${glaces.note}</p>${order()}</div></article>`)
-P.push(`<article class="panel"><div class="art">${img('cut/sticker/frappe-cup.webp', 'Frappé Waffle Truck avec chantilly et chocolat')}</div><div>
+P.push(`<article class="panel"><div class="art">${img('cut/cafes-frappe-chocolat.webp', 'Frappé Waffle Truck et chocolat chaud Nutella, avec chantilly et filet de chocolat', 'cafes-art')}</div><div>
   <h3>Cafés &amp; chocolats</h3><p class="sub">Pour la pause café, sur place ou à emporter</p>
   <ul class="mlist cols">${boissonsChaudes.cafes.map(([a, , t]) => row(a, '', t)).join('')}</ul>
   <h4>Chocolats chauds</h4><ul class="mlist">${boissonsChaudes.chocolats.map(([a, , t]) => row(a, '', t)).join('')}</ul>${order()}</div></article>`)
 P.push(`<article class="panel"><div class="art"><div class="duo quad">${img('cut/sticker/bt-lacte.webp', 'Bubble tea lacté')}${img('cut/sticker/bt-fruits-rouges.webp', 'Bubble tea fruits rouges')}${img('cut/sticker/bt-mangue.webp', 'Bubble tea mangue')}${img('cut/sticker/bt-violet.webp', 'Bubble tea violet')}</div></div><div>
   <h3>Bubble tea &amp; boissons fraîches</h3><p class="sub">Base fruitée ou lactée · ${bubbleTea.sirops.length} sirops · perles fruitées ou tapioca</p>
   <ul class="mlist">${row('Bubble tea', bubbleTea.formats.map((f) => `${f.name} ${f.size}`).join(' · '))}
-  ${boissonsFroides.map((d) => row(d.name, `${d.items}${d.prices.length > 1 ? ' · 35 cl / 75 cl' : ''}`)).join('')}</ul>${order()}</div></article>`)
+  ${boissonsFroides.map((d) => row(d.name, `${d.items}${d.prices.length > 1 ? ' · 35 cl / 75 cl' : ''}`)).join('')}
+  ${row(biere.name, `${biere.desc} · ${biere.formats.map((f) => f.size).join(' / ')}`)}</ul><p class="note note-alcool">${biere.mention}</p>${order()}</div></article>`)
 $('[data-panels]').innerHTML = P.join('')
 
 /* ---------- les chouchous : swipe deck ---------- */

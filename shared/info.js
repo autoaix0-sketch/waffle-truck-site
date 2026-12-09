@@ -49,7 +49,7 @@ export const surUber = [
 
 // Short paraphrases of public Google reviews (not verbatim quotes).
 export const reviews = [
-  { text: 'Les OVNI sont top : le pain pressé et le fromage fondu font toute la différence.', who: 'Avis Google' },
+  { text: 'Les burgers pressés sont top : le pain pressé et le fromage fondu font toute la différence.', who: 'Avis Google' },
   { text: 'Une équipe super sympa, on revient avec plaisir.', who: 'Avis Google' },
   { text: 'Les trompe-l’œil sont aussi beaux que bons. Une vraie découverte.', who: 'Avis Google' },
   { text: 'Parfait pour une pause goûter, les boissons chaudes sont excellentes.', who: 'Avis Google' },

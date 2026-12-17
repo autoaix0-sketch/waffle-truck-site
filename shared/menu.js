@@ -125,4 +125,24 @@ export const biere = {
   mention: 'L’abus d’alcool est dangereux pour la santé, à consommer avec modération.',
 }
 
+// Added 17 Dec 2026 from the final shop TV menu (TV 1 v16 / TV 2 v20). Kept apart from the exports above so Demos 01 / 03
+// and the old TV builds do not change. Prices are kiosk prices for the TVs only: Demo 2 never shows them.
+export const nouveautesTv = {
+  saladeCaesar: { name: 'Salade Caesar', desc: 'Poulet, œuf, parmesan', price: '9,90 €', img: 'cut/salade-caesar.webp' },
+  areaExpress: { name: 'Area Express', desc: 'Sandwich + frites', price: '9,90 €', img: 'cut/area-express.webp' },
+  moinsDe10ans: 'Moins de 10 ans',
+  waffles: [
+    { name: 'Nutella Bueno Chantilly', price: '7,20 €', img: 'cut/bw-nutella-bueno.webp' },
+    { name: 'Nutella Banane', price: '5,70 €', img: 'cut/bw-nutella-banane.webp' },
+  ],
+  // photos of the drink groups (Google Flow, rounded photos, not cut out)
+  boissonsImg: {
+    'Frappés': 'cut/drink-frappes.webp',
+    'Milkshakes gourmands': 'cut/drink-milkshakes-gourmands.webp',
+    'Milkshakes classiques': 'cut/drink-milkshakes-classiques.webp',
+    'Citronnades': 'cut/drink-citronnades.webp',
+    'Thés glacés': 'cut/drink-thes-glaces.webp',
+  },
+}
+
 export const euro = (n) => n.toFixed(2).replace('.', ',') + ' €'

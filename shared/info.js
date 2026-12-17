@@ -19,6 +19,10 @@ export const info = {
   services: ['Sur place', 'À emporter', 'Livraison'],
   // Uber Eats store page, read 23 Nov 2026. Uber prices are higher than the kiosk: never show them here.
   uberEats: 'https://www.ubereats.com/fr/store/waffle-truck/DHx6ysFpVGKnBqg_wTnE5w',
+  // Click & collect on Heustach (KOS, 17 Dec 2026). Two shop pages: Waffle Truck (1040 Bd St-Vincent-de-Paul)
+  // and Ovni Food for the pressed burgers (980 Bd St-Vincent-de-Paul). Both checked: they load (HTTP 200).
+  clickCollect: 'https://heustach.fr/saint-paul-les-dax/40990/waffle-truck/',
+  clickCollectOvni: 'https://heustach.fr/saint-paul-les-dax/40990/ovni-food/',
   delivery: '12h – 21h45',
   tickets: ['Ticket Restaurant', 'Swile', 'UpDéjeuner', 'Bimpli'],
   // given by KOS, 20 Nov 2026

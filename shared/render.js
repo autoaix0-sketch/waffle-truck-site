@@ -2,7 +2,7 @@ import { info, reviews } from './info.js'
 import { formulas } from './menu.js'
 
 /** Fill every info hook: [data-maps] [data-tel] [data-address] [data-hours] [data-services] [data-reviews] [data-dessert]
- *  [data-uber] [data-delivery] [data-tickets] */
+ *  [data-uber] [data-cc] [data-cc-ovni] [data-delivery] [data-tickets] */
 export function fillInfo() {
   document.querySelectorAll('[data-maps]').forEach((a) => { a.href = info.maps })
   document.querySelectorAll('[data-tel]').forEach((a) => {
@@ -25,6 +25,8 @@ export function fillInfo() {
     el.innerHTML = (info.socials || []).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')
   })
   document.querySelectorAll('[data-uber]').forEach((a) => { a.href = info.uberEats })
+  document.querySelectorAll('[data-cc]').forEach((a) => { a.href = info.clickCollect })
+  document.querySelectorAll('[data-cc-ovni]').forEach((a) => { a.href = info.clickCollectOvni })
   document.querySelectorAll('[data-delivery]').forEach((el) => { el.textContent = info.delivery })
   document.querySelectorAll('[data-tickets]').forEach((el) => {
     el.innerHTML = info.tickets.map((t) => `<li>${t}</li>`).join('')

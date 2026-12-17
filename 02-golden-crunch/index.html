@@ -28,13 +28,15 @@
     <a href="#top" class="brand" aria-label="Waffle Truck, accueil"><svg class="logo-script" viewBox="0 0 230 64" aria-hidden="true"><use href="#logo-script"/></svg></a>
     <nav aria-label="Sections"><a href="#compose">Bubble waffle</a><a href="#chouchous">Chouchous</a><a href="#carte">La carte</a><a href="#trompe">Nouveau</a><a href="#livraison">Livraison</a><a href="#infos">Horaires</a></nav>
     <div class="nav-cta">
+      <a class="btn btn-sm btn-line nav-cc" data-cc target="_blank" rel="noopener">À emporter</a>
       <a class="btn btn-sm btn-uber nav-order" data-uber target="_blank" rel="noopener" data-magnetic>Commander</a>
     </div>
   </header>
 
   <!-- phone only: order / directions / call, fixed at the bottom (23 Nov 2026) -->
   <nav class="order-bar" aria-label="Commander ou venir au kiosque">
-    <a class="ob-main" data-uber target="_blank" rel="noopener"><b>Commander</b><small>Livraison Uber Eats</small></a>
+    <a class="ob-main" data-uber target="_blank" rel="noopener"><b>Livraison</b><small>Uber Eats</small></a>
+    <a class="ob-main ob-cc" data-cc target="_blank" rel="noopener"><b>À emporter</b><small>Retrait au kiosque</small></a>
     <a class="ob-ico" data-maps target="_blank" rel="noopener" aria-label="Itinéraire vers le kiosque">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg><span>Y aller</span></a>
     <a class="ob-ico" data-tel>
@@ -182,6 +184,11 @@
           <p class="tickets-h">Tickets resto acceptés</p>
           <ul class="tickets" data-tickets></ul>
           <a class="btn btn-uber" data-uber target="_blank" rel="noopener" data-magnetic>Commander sur Uber Eats</a>
+          <p class="cc-line">Ou commande en ligne et récupère au kiosque&nbsp;:</p>
+          <div class="cc-row">
+            <a class="btn btn-cc btn-sm" data-cc target="_blank" rel="noopener">À emporter · Waffle Truck</a>
+            <a class="btn btn-cc btn-sm" data-cc-ovni target="_blank" rel="noopener">À emporter · Ovni Food</a>
+          </div>
         </div>
       </div>
       <!-- owner's Uber Eats photos (23 Nov 2026), names only -->
@@ -209,7 +216,28 @@
         <p class="small" data-services></p>
       </div>
     </section>
+
+    <!-- LA CARTE DU TRUCK : the 4 printed flyer pages from the kiosk (KOS, 17 Dec 2026), pages only, no PDF button.
+         Kiosk prices appear only inside these pictures, never in the page text. -->
+    <section id="flyer" class="flyer" aria-labelledby="flyer-h">
+      <div class="flyer-head">
+        <p class="eyebrow">Affichée au kiosque</p>
+        <h2 id="flyer-h" class="h2">La carte du truck</h2>
+        <p class="lead">Les cartes affichées au kiosque, avec les prix du kiosque. Touche une carte pour l’agrandir.</p>
+      </div>
+      <div class="flyer-fan" data-flyer></div>
+    </section>
   </main>
+
+  <dialog class="flyer-box" data-flyer-box aria-labelledby="fb-cap" data-lenis-prevent>
+    <button type="button" class="fb-btn fb-close" data-fb-close aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="fb-btn fb-prev" data-fb-prev aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <figure class="fb-fig">
+      <img data-fb-img src="" alt="" width="1500" height="2122">
+      <figcaption id="fb-cap" data-fb-cap></figcaption>
+    </figure>
+    <button type="button" class="fb-btn fb-next" data-fb-next aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </dialog>
 
   <footer class="foot">
     <img class="badge badge-foot" src="/img/badge-sign.webp" alt="Waffle Truck, est. 2019" width="371" height="371" loading="lazy">

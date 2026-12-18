@@ -12,7 +12,7 @@ export const info = {
   rating: 4.3,
   reviews: 220,
   since: 2019,
-  // Opening hours given by KOS, 18 Dec 2026 (Sunday not given: still closed, as on Google Maps).
+  // Opening hours given by KOS, 18 Dec 2026 (Sunday closed: confirmed by KOS).
   // [label, text, weekday (0 = Sunday)] ; schedule = opening minutes per weekday, used by the open/closed badge.
   hours: [
     ['Lundi', '11h – 22h', 1],
@@ -40,12 +40,12 @@ export const info = {
   ],
 }
 
-// "Les chouchous": the 3 most loved items on Uber Eats (23 Nov 2026), in that order.
+// "Les chouchous": Uber's own top 3, in that order (KOS, read on the Uber Eats page 18 Dec 2026).
 // Kiosk price only when the kiosk menu has it (menu.js); never the Uber price.
 export const favoris = [
   { rank: 'N°1', name: 'Crousty Frites', text: 'Frites maison, poulet crousty, sauce cheddar et sauce blanche, oignons frits.', price: '9,90 €', photo: 'photo/ue-crousty-frites.webp' },
-  { rank: 'N°2', name: 'Bubble Banane Nutella', text: 'La bubble waffle croustillante, Nutella et banane fraîche.', price: '5,70 €', photo: 'photo/ue-bubble-banane-nutella.webp' }, // 5,70 = base 3,50 + coulis Nutella 1 + fruits 1,20
-  { rank: 'N°3', name: 'Menu Kebab', text: 'Le kebab avec salade, tomates, oignons et sauce au choix. Frites maison et boisson.', price: '12,90 €', photo: 'photo/ue-menu-kebab.webp' },
+  { rank: 'N°2', name: 'Menu Kebab', text: 'Le kebab avec salade, tomates, oignons et sauce au choix. Frites maison et boisson.', price: '12,90 €', photo: 'photo/ue-menu-kebab.webp' },
+  { rank: 'N°3', name: 'Crousty Riz', text: 'Riz blanc moelleux, tenders de poulet dorés, oignons frits, sauce maison, barbecue et aigre-douce.', price: '9,90 €', photo: 'photo/ue-crousty-riz.webp' },
 ]
 
 // Owner's Uber Eats photos shown in "Livré chez toi" (23 Nov 2026). Names as on Uber Eats, no prices.
@@ -53,7 +53,7 @@ export const favoris = [
 export const surUber = [
   ['Duo Kebab', 'photo/ue-duo-kebab.webp'],
   ['2 Crousty Riz', 'photo/ue-2-crousty-riz.webp'],
-  ['Crousty Riz', 'photo/ue-crousty-riz.webp'],
+  ['Bubble Banane Nutella', 'photo/ue-bubble-banane-nutella.webp'], // 18 Dec 2026: took the place of Crousty Riz, now a chouchou
   ['Tenders', 'photo/ue-tenders.webp'],
   ['Nuggets', 'photo/ue-nuggets.webp'],
   ['Bubble Bowl Nutella Bueno Banane', 'photo/ue-bubble-bowl-nutella-bueno-banane.webp'],

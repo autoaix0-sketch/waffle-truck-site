@@ -110,17 +110,21 @@
       <p class="deck-hint">Glisse la carte pour voir la suivante</p>
     </section>
 
-    <!-- CARTE : horizontal panels -->
+    <!-- LA CARTE : the 4 printed flyers from the kiosk (KOS, 18 Dec 2026: they replace the menu cards).
+         Kiosk prices appear only inside these pictures, never in the page text. -->
     <section id="carte" class="carte" aria-labelledby="carte-h">
-      <div class="carte-pin">
-        <header class="carte-head">
-          <h2 id="carte-h" class="h2">La carte</h2>
-          <p class="carte-sub">Toute la carte, à commander sur Uber Eats.</p>
-          <div class="carte-progress" aria-hidden="true"><span></span></div>
-          <nav class="carte-tabs" data-tabs aria-label="Catégories de la carte"></nav>
-        </header>
-        <div class="panels" data-panels></div>
+      <header class="carte-head">
+        <h2 id="carte-h" class="h2">La carte</h2>
+        <p class="carte-sub">Les prix affichés sont ceux du kiosque. Touche une carte pour l’agrandir.</p>
+        <nav class="carte-tabs" data-tabs aria-label="Pages de la carte"></nav>
+      </header>
+      <div class="flyers" data-flyer></div>
+      <div class="carte-order">
+        <a class="btn" data-uber target="_blank" rel="noopener">Commander sur Uber Eats</a>
+        <a class="btn btn-line" data-cc target="_blank" rel="noopener">Commander à emporter</a>
+        <a class="btn btn-line" data-cc-ovni target="_blank" rel="noopener">Burgers à emporter · Ovni Food</a>
       </div>
+      <p class="carte-plus" data-carte-plus></p>
     </section>
 
     <!-- TROMPE-L'OEIL : new pastries (photos 19 Nov 2026, no prices yet) -->
@@ -200,17 +204,6 @@
         <p class="deliv-line"><span>Livraison</span><b data-delivery>12h – 21h45</b></p>
         <p class="small" data-services></p>
       </div>
-    </section>
-
-    <!-- LA CARTE DU TRUCK : the 4 printed flyer pages from the kiosk (KOS, 17 Dec 2026), pages only, no PDF button.
-         Kiosk prices appear only inside these pictures, never in the page text. -->
-    <section id="flyer" class="flyer" aria-labelledby="flyer-h">
-      <div class="flyer-head">
-        <p class="eyebrow">Affichée au kiosque</p>
-        <h2 id="flyer-h" class="h2">La carte du truck</h2>
-        <p class="lead">Les cartes affichées au kiosque, avec les prix du kiosque. Touche une carte pour l’agrandir.</p>
-      </div>
-      <div class="flyer-fan" data-flyer></div>
     </section>
   </main>
 

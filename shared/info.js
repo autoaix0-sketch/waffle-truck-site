@@ -4,6 +4,7 @@ export const info = {
   slogan: 'Good food. Good mood.',
   promise: 'Fait maison tous les jours · Des produits de qualité',
   address: 'Grand Mail, 1040 Bd Saint-Vincent-de-Paul',
+  landmark: 'En face d’Action', // KOS, 18 Dec 2026
   city: '40990 Saint-Paul-lès-Dax',
   phone: '07 69 60 31 02',
   tel: '+33769603102',
@@ -11,11 +12,18 @@ export const info = {
   rating: 4.3,
   reviews: 220,
   since: 2019,
+  // Opening hours given by KOS, 18 Dec 2026 (Sunday not given: still closed, as on Google Maps).
+  // [label, text, weekday (0 = Sunday)] ; schedule = opening minutes per weekday, used by the open/closed badge.
   hours: [
-    ['Lundi – Vendredi', '11h – 18h30'],
-    ['Samedi', '11h – 18h30'],
-    ['Dimanche', 'Fermé'],
+    ['Lundi', '11h – 22h', 1],
+    ['Mardi', '11h – 18h30', 2],
+    ['Mercredi', '11h – 22h', 3],
+    ['Jeudi', '11h – 22h', 4],
+    ['Vendredi', '11h – 22h', 5],
+    ['Samedi', '11h – 18h30', 6],
+    ['Dimanche', 'Fermé', 0],
   ],
+  schedule: [null, [660, 1320], [660, 1110], [660, 1320], [660, 1320], [660, 1320], [660, 1110]],
   services: ['Sur place', 'À emporter', 'Livraison'],
   // Uber Eats store page, read 23 Nov 2026. Uber prices are higher than the kiosk: never show them here.
   uberEats: 'https://www.ubereats.com/fr/store/waffle-truck/DHx6ysFpVGKnBqg_wTnE5w',
@@ -41,11 +49,11 @@ export const favoris = [
 ]
 
 // Owner's Uber Eats photos shown in "Livré chez toi" (23 Nov 2026). Names as on Uber Eats, no prices.
+// 18 Dec 2026: Menu Crousty Barbecue removed (KOS).
 export const surUber = [
   ['Duo Kebab', 'photo/ue-duo-kebab.webp'],
   ['2 Crousty Riz', 'photo/ue-2-crousty-riz.webp'],
   ['Crousty Riz', 'photo/ue-crousty-riz.webp'],
-  ['Menu Crousty Barbecue', 'photo/ue-menu-crousty-barbecue.webp'],
   ['Tenders', 'photo/ue-tenders.webp'],
   ['Nuggets', 'photo/ue-nuggets.webp'],
   ['Bubble Bowl Nutella Bueno Banane', 'photo/ue-bubble-bowl-nutella-bueno-banane.webp'],

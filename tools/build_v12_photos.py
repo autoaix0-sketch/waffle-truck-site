@@ -6,7 +6,7 @@ Sources (images/2026-12-17-menu-v16/):
   churros-gobelet.jpg                   churros in a Waffle Truck kraft cup, white background
   biere-leffe.jpg                       Leffe glass, white background (white foam: not cut out, used as a card photo)
 Outputs (demos/public/img/cut/):
-  glaces-coupes.webp     cut out (checkerboard removed)
+  (glaces-coupes.webp is made by build_v13_glaces.py)
   churros-gobelet.webp   cut out (white removed)
   drink-biere-leffe.webp photo card, white turned into the cream of the other drink cards
 QA previews on brown: demos/_qa/menu-v16/
@@ -37,8 +37,13 @@ def keep_main(mask_fg, n_keep=2, min_frac=0.02):
     return ndimage.binary_fill_holes(keep)
 
 
-def finish(rgb, fg, name, width, feather=1.2):
+def finish(rgb, fg, name, width, feather=1.2, tighten=0):
     fg = ndimage.binary_opening(fg, iterations=2)
+    if tighten:  # cut the white halo of the photo: go a bit inside, and take the edge colours from further inside
+        fg = ndimage.binary_erosion(fg, iterations=tighten)
+        core = ndimage.binary_erosion(fg, iterations=3)
+        idx = ndimage.distance_transform_edt(~core, return_distances=False, return_indices=True)
+        rgb = np.where(core[..., None], rgb, rgb[idx[0], idx[1]])
     alpha = Image.fromarray((fg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(feather))
     im = Image.fromarray(rgb).convert("RGBA")
     im.putalpha(alpha)
@@ -51,30 +56,7 @@ def finish(rgb, fg, name, width, feather=1.2):
     print("saved", name, im.size, round(os.path.getsize(OUT + name + ".webp") / 1024), "KB")
 
 
-# ---- 1. coupes glacées on a baked checkerboard ----
-rgb = np.array(Image.open(SRC + "glaces-dame-blanche-fraise-melba.jpg").convert("RGB")).astype(np.int16)
-H, W, _ = rgb.shape
-gray = rgb.mean(axis=2)
-# the 2 checker tones, read in the empty top-left corner
-patch, pg = rgb[:90, :90].reshape(-1, 3), gray[:90, :90].ravel()
-light = np.median(patch[pg > pg.mean()], axis=0)
-dark = np.median(patch[pg <= pg.mean()], axis=0)
-print("checker light", light, "dark", dark)
-sat = rgb.max(axis=2) - rgb.min(axis=2)
-# background-looking pixel: grey (low colour) and close to one of the two checker tones
-d_light = np.abs(rgb - light).sum(axis=2)
-d_dark = np.abs(rgb - dark).sum(axis=2)
-bgish = (sat < 26) & ((d_light < 70) | (d_dark < 70))
-# a dark checker square never appears inside the food or the glass: grow the background from every
-# grey blob that holds dark squares (also the pockets between the 2 coupes, not touching the border)
-lab, n = ndimage.label(bgish)
-dark_hits = ndimage.sum((d_dark < 70) & bgish, lab, range(1, n + 1))
-bg = np.isin(lab, np.flatnonzero(dark_hits > 60) + 1)
-bg = ndimage.binary_closing(bg, iterations=2)
-lab2, n2 = ndimage.label(~bg)
-sizes = ndimage.sum(~bg, lab2, range(1, n2 + 1))
-fg = np.isin(lab2, np.flatnonzero(sizes > 0.02 * bg.size) + 1)
-finish(rgb.astype(np.uint8), fg, "glaces-coupes", 900)
+# ---- 1. coupes glacées: moved to build_v13_glaces.py (18 Dec 2026, traced outline; the colour mask here broke the glass) ----
 
 # ---- 2. churros cup on white ----
 rgb = np.array(Image.open(SRC + "churros-gobelet.jpg").convert("RGB")).astype(np.int16)
@@ -83,7 +65,7 @@ lab, _ = ndimage.label(whiteish)
 border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
 bg = np.isin(lab, border[border > 0])
 fg = keep_main(~bg, n_keep=3, min_frac=0.003)
-finish(rgb.astype(np.uint8), fg, "churros-gobelet", 700)
+finish(rgb.astype(np.uint8), fg, "churros-gobelet", 700, tighten=2)
 
 # ---- 3. Leffe glass: keep the photo, white -> card cream (multiply) ----
 im = Image.open(SRC + "biere-leffe.jpg").convert("RGB")

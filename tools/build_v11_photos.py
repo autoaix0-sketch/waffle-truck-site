@@ -28,6 +28,17 @@ def save(im, name, maxside):
     print("saved", name, im.size, round(os.path.getsize(OUT + name) / 1024), "KB")
 
 
+def solid(im):
+    """18 Dec 2026: the whipped cream of the Bueno waffle came see-through and grey (alpha 30-235, colours already
+    multiplied by it). Give the inside its real colour back and make it opaque; the outer edge is not touched."""
+    a = np.asarray(im).astype(float)
+    inside = ndi.binary_erosion(ndi.binary_fill_holes(a[..., 3] > 128), iterations=6)
+    soft = inside & (a[..., 3] < 254) & (a[..., 3] > 0)
+    a[soft, :3] = np.clip(a[soft, :3] * 255 / a[soft, 3:], 0, 255)
+    a[inside, 3] = 255
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+
 # 1) already transparent
 for src, name, side in [
     ("burger-galaxie-hd.png", "galaxie-kebab-hd.webp", 760),
@@ -38,7 +49,8 @@ for src, name, side in [
     ("bubble-waffle-nutella-banane-cutout.png", "bw-nutella-banane.webp", 820),
     ("salade-caesar-cutout.png", "salade-caesar.webp", 640),
 ]:
-    save(Image.open(SRC + src).convert("RGBA"), name, side)
+    im = Image.open(SRC + src).convert("RGBA")
+    save(solid(im) if "bueno" in src else im, name, side)
 
 
 # 2) drink groups: Google Flow pictures on a flat cream studio background. An automatic cut-out bites into the pale

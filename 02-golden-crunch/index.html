@@ -50,7 +50,7 @@
         <img src="/img/photo/terrasse.webp" alt="Le kiosque Waffle Truck et sa terrasse au Grand Mail de Saint-Paul-lès-Dax" fetchpriority="high">
       </picture>
       <div class="hero-txt">
-        <p class="status" data-status><span class="dot" aria-hidden="true"></span><span data-status-txt>Lun – sam · 11h – 18h30</span></p>
+        <p class="status" data-status><span class="dot" aria-hidden="true"></span><span data-status-txt>Lun – sam · dès 11h</span></p>
         <h1 id="h1" class="display">Waffle Truck</h1>
         <p class="lead">Bubble waffles, burgers pressés, glaces, crêpes et bubble tea. Fait maison, au Grand Mail de Saint-Paul-lès-Dax.</p>
         <div class="cta-row">
@@ -117,6 +117,7 @@
           <h2 id="carte-h" class="h2">La carte</h2>
           <p class="carte-sub">Toute la carte, à commander sur Uber Eats.</p>
           <div class="carte-progress" aria-hidden="true"><span></span></div>
+          <nav class="carte-tabs" data-tabs aria-label="Catégories de la carte"></nav>
         </header>
         <div class="panels" data-panels></div>
       </div>
@@ -138,28 +139,12 @@
       </div>
     </section>
 
-    <!-- GALERIE : real photos -->
-    <section id="photos" class="galerie" aria-labelledby="galerie-h">
-      <h2 id="galerie-h" class="h2">En vrai</h2>
-      <p class="lead">Nos plats et nos boissons, tels qu&rsquo;on les sert.</p>
-      <div class="galerie-grid">
-        <figure><img src="/img/photo/vrai-crousty.webp" alt="Bol crousty riz, sauce barbecue et sauce blanche, sur la terrasse" loading="lazy" width="900" height="1200"><figcaption>Crousty riz</figcaption></figure>
-        <figure><img src="/img/photo/vrai-milkshakes.webp" alt="Deux milkshakes gourmands avec chantilly, chocolat et Oreo" loading="lazy" width="900" height="1200"><figcaption>Milkshakes gourmands</figcaption></figure>
-        <figure><img src="/img/photo/vrai-churros.webp" alt="Churros, frites et boisson sur un plateau" loading="lazy" width="904" height="1200"><figcaption>Churros &amp; frites</figcaption></figure>
-        <figure class="wide"><img src="/img/photo/vrai-ovni.webp" alt="Deux burgers press&eacute;s, dont un coup&eacute; avec le fromage qui coule" loading="lazy" width="1179" height="775"><figcaption>Burgers press&eacute;s</figcaption></figure>
-        <figure><img src="/img/photo/vrai-milkshake-bueno.webp" alt="Milkshake Bueno avec chantilly et barres chocolat&eacute;es" loading="lazy" width="673" height="1200"><figcaption>Milkshake Bueno</figcaption></figure>
-        <figure><img src="/img/photo/vrai-coupes-fruits.webp" alt="Deux coupes gourmandes aux fruits frais et chantilly" loading="lazy" width="900" height="1200"><figcaption>Coupes gourmandes</figcaption></figure>
-        <figure><img src="/img/photo/vrai-bubble-tea.webp" alt="Bubble tea au lait avec perles &agrave; la fraise" loading="lazy" width="900" height="1200"><figcaption>Bubble tea</figcaption></figure>
-        <figure><img src="/img/photo/vrai-crousty-citron.webp" alt="Bol crousty avec une rondelle de citron" loading="lazy" width="900" height="1200"><figcaption>Crousty</figcaption></figure>
-      </div>
-    </section>
-
     <!-- LIEU -->
     <section id="lieu" class="lieu" aria-labelledby="lieu-h">
       <div class="lieu-txt">
         <img class="badge badge-lieu" src="/img/badge-sign.webp" alt="Logo Waffle Truck, est. 2019" width="371" height="371" loading="lazy">
         <h2 id="lieu-h" class="h2">Le kiosque</h2>
-        <p class="lead">Un kiosque en bois au Grand Mail, avec une terrasse, des tables et des parasols. Vous mangez sur place, vous emportez, ou on vous livre.</p>
+        <p class="lead">Un kiosque en bois au Grand Mail, en face d’Action, avec une terrasse, des tables et des parasols. Vous mangez sur place, vous emportez, ou on vous livre.</p>
       </div>
       <figure class="reveal-img big"><picture>
         <source media="(max-width: 900px)" srcset="/img/photo/terrasse.webp">
@@ -180,7 +165,7 @@
         <div class="liv-txt">
           <p class="eyebrow">Livraison</p>
           <h2 id="liv-h" class="h2">Livré chez toi</h2>
-          <p class="lead">On te livre avec Uber Eats, de <b data-delivery>12h – 21h45</b>. Même après la fermeture du kiosque.</p>
+          <p class="lead">On te livre avec Uber Eats : <b data-delivery>12h – 21h45</b>.</p>
           <p class="tickets-h">Tickets resto acceptés</p>
           <ul class="tickets" data-tickets></ul>
           <a class="btn btn-uber" data-uber target="_blank" rel="noopener" data-magnetic>Commander sur Uber Eats</a>

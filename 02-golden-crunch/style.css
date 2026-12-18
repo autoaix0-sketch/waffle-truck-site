@@ -234,24 +234,12 @@ address a { color: var(--ink-orange); font-weight: 700; }
 .t2 { grid-column: 6 / 9; } .t2 img { object-position: 50% 75%; }
 .t3 { grid-column: 9 / 13; }
 .t4 { grid-column: 6 / 13; }
-.galerie { padding: clamp(80px, 10vw, 140px) 5vw 0; }
-.galerie-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(260px, 30vw, 440px); gap: clamp(12px, 1.6vw, 20px); margin-top: 10px; }
-.galerie figure { position: relative; margin: 0; border-radius: 20px; overflow: hidden; }
-.galerie figure.wide { grid-column: span 2; }
-.galerie img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.galerie figure:hover img { transform: scale(1.04); }
-.galerie figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 14px; border-radius: 99px; background: rgba(255, 255, 255, .94); font: 700 14px/1 var(--sans); color: var(--choco); }
 @media (max-width: 900px) {
   .trompe { grid-template-columns: 1fr; gap: 24px; }
   .trompe-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 46vw; }
   .t1 { grid-column: 1 / -1; grid-row: span 2; }
   .t2, .t3 { grid-column: auto; }
   .t4 { grid-column: 1 / -1; }
-  .galerie-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 58vw; gap: 10px; }
-  .galerie figure { border-radius: 14px; }
-  .galerie figure:first-child { grid-column: 1 / -1; }
-  .galerie figure:first-child img { object-position: 50% 82%; }
-  .galerie figcaption { left: 8px; bottom: 8px; padding: 6px 10px; font-size: 12px; }
 }
 
 /* social links (20 Nov 2026) */
@@ -588,4 +576,139 @@ address a { color: var(--ink-orange); font-weight: 700; }
 /* very small phones (320): only the big words, "Uber Eats" / "Retrait au kiosque" do not fit */
 @media (max-width: 345px) {
   .ob-main { padding: 0 8px; } .ob-main b { font-size: 15px; } .ob-main small { display: none; }
+}
+
+/* 18 Dec 2026, phone menu (KOS: "the box is so long"): every panel shows its photo, the start of its list
+   and the 2 order buttons; "Voir toute la catégorie" opens the rest. Category buttons on top. Desktop unchanged. */
+.carte-tabs, .pmore, .panel-order .sm { display: none; }
+@media (max-width: 900px) {
+  .carte-head { margin-bottom: 14px; }
+  .carte-tabs { display: flex; gap: 8px; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; margin: 4px -5vw 0; padding: 2px 5vw 4px; scroll-padding-inline: 5vw; }
+  .carte-tabs::-webkit-scrollbar { display: none; }
+  .carte-tabs button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1.5px solid rgba(86, 49, 26, .35); background: transparent; color: var(--choco); font: 700 14px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+  .carte-tabs button[aria-current="true"] { background: var(--choco); border-color: var(--choco); color: var(--cream); }
+  .carte-progress { display: none; }
+
+  .panels { align-items: flex-start; }
+  .panel { gap: 14px; padding: 20px 20px 18px; border-radius: 28px; }
+  .panel .art { height: 170px; }
+  .panel .art::before { width: 62%; }
+  .panel .art img, .panel .art .cafes-art, .panel .art .glaces-art { max-height: 160px; }
+  .panel .art .art-photo { aspect-ratio: auto; height: 170px; border-radius: 20px; }
+  .panel .art .trio { width: 92%; }
+  .panel[data-p="desserts"] .art { height: 190px; }
+  .panel .art .stage { height: 190px; width: 258px; max-width: 100%; }
+  .panel[data-p="drinks"] .art { height: auto; gap: 10px; }
+  .panel .art .sdeck { width: 170px; height: 196px; }
+  .panel h3 { font-size: 27px; }
+  .panel .sub { margin-bottom: 6px; font-size: 14px; }
+
+  .pbody { position: relative; max-height: 236px; overflow: hidden; }
+  .pbody::after { content: ''; position: absolute; inset: auto 0 0; height: 70px; pointer-events: none; background: linear-gradient(transparent, var(--panel-bg, var(--choco-2))); }
+  .panel:nth-child(3n+2) { --panel-bg: #62381E; } .panel:nth-child(3n) { --panel-bg: #4A2916; }
+  .panel.open .pbody, .panel.short .pbody { max-height: none; }
+  .panel.open .pbody::after, .panel.short .pbody::after { display: none; }
+  .pmore { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; margin-top: 4px; border: 0; border-radius: 14px; background: rgba(255, 241, 220, .08); color: var(--honey); font: 700 14px/1 var(--sans); cursor: pointer; }
+  .pmore svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+  .panel.open .pmore svg { transform: rotate(180deg); }
+  .panel.short .pmore { display: none; }
+
+  .panel-order { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .panel-order .btn { justify-content: center; min-height: 44px; padding: 0 10px; font-size: 14px; text-align: center; }
+  .panel-order .lg { display: none; } .panel-order .sm { display: inline; }
+}
+
+/* 18 Dec 2026, PC menu cards (KOS: "good on phone but not on pc"): the card fills the screen height, the left half is
+   one full picture, the dishes are tiles. Every size is in em: the text follows the screen height, so it always fits. */
+.mlist .pc-only { display: none; }
+@media (min-width: 901px) {
+  .carte-pin { height: 100svh; min-height: 590px; padding: 78px 0 26px; justify-content: center; gap: 16px; }
+  .carte-head { margin: 0 auto; padding: 0; width: min(1240px, 88vw); align-items: center; flex-wrap: nowrap; gap: 24px; }
+  .carte-head .h2 { flex: none; font-size: clamp(40px, 4.4vw, 64px); }
+  .carte-sub { margin: 0; font-size: 15px; line-height: 1.35; max-width: 190px; }
+  .carte-head::after, .carte-progress { display: none; }
+  .carte-tabs { display: flex; gap: 8px; margin-left: auto; }
+  .carte-tabs button { min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1.5px solid rgba(86, 49, 26, .4); background: transparent; color: var(--choco-ink); font: 700 15px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+  .carte-tabs button:hover { border-color: var(--choco); background: rgba(86, 49, 26, .12); }
+  .carte-tabs button[aria-current="true"] { background: var(--choco); border-color: var(--choco); color: var(--cream); }
+
+  .panels { --w: min(1240px, 88vw); flex: 0 1 800px; min-height: 0; gap: 28px; padding: 0 calc((100vw - var(--w)) / 2); align-items: stretch; }
+  .panel { width: var(--w); min-height: 0; padding: 0; gap: 0; grid-template: minmax(0, 1fr) / minmax(0, .82fr) minmax(0, 1fr); font-size: clamp(12.5px, min(1.95svh, 1.25vw), 17px); }
+
+  /* left: the picture, edge to edge */
+  .panel .art { overflow: hidden; min-height: 0; height: 100%; background: radial-gradient(ellipse 75% 60% at 50% 46%, #F0A250 0%, #C26E2C 48%, #85431A 100%); }
+  .panel .art::before { display: none; }
+  .panel .art::after { content: ''; position: absolute; left: 0; bottom: 0; width: 150px; height: 28px; background: conic-gradient(var(--cream) 25%, transparent 0 50%, var(--cream) 0 75%, transparent 0) 0 0 / 28px 28px; opacity: .5;
+    -webkit-mask: linear-gradient(90deg, #000 20%, transparent); mask: linear-gradient(90deg, #000 20%, transparent); }
+  .panel[data-p="sale"] .art { background: url(/img/photo/ue-crousty-frites.webp) center / cover; }
+  .panel[data-p="sale"] .art::before { display: block; inset: 0; width: auto; aspect-ratio: auto; border-radius: 0; background: rgba(120, 72, 46, .25); backdrop-filter: blur(38px); -webkit-backdrop-filter: blur(38px); }
+  .panel .art .art-photo { width: 118%; max-width: none; border-radius: 0; box-shadow: none;
+    -webkit-mask: linear-gradient(transparent, #000 16% 84%, transparent); mask: linear-gradient(transparent, #000 16% 84%, transparent); }
+  .panel .art .trio { width: 98%; }
+  .panel .art .stage { width: 88%; max-width: none; height: auto; aspect-ratio: 46 / 40; max-height: 78%; }
+  .panel .art .glaces-art { width: 92%; max-height: 74%; }
+  .panel .art .cafes-art { width: 92%; max-height: 74%; }
+  .panel .art .sdeck { width: min(66%, 330px); height: 64%; max-height: 420px; }
+  .panel[data-p="drinks"] .art { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; align-items: center; gap: 0; padding: 34px 0 20px; }
+  .panel[data-p="drinks"] .art .sdeck { height: min(88%, 420px); }
+
+  /* right: title, dishes, formula, order */
+  .panel > div:last-child { display: flex; flex-direction: column; min-height: 0; padding: 1.7em 1.9em 1.6em; }
+  .pbody { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .panel h3 { font-size: 2.55em; margin: 0 0 .1em; }
+  .panel .sub { font-size: 1em; margin: 0 0 .9em; opacity: .85; }
+  .panel h4 { font-size: .88em; margin: .95em 0 .55em; }
+  .panel .note { font-size: .86em; margin: .7em 0 0; opacity: .85; }
+
+  .panel .mlist, .panel .mlist.cols { flex: 1; columns: auto; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: .5em; }
+  .panel .mlist li { min-width: 0; align-items: center; gap: .7em; padding: .35em .5em .35em .95em; margin: 0; border-radius: 1em; background: rgba(255, 241, 220, .07); font-size: 1.06em; font-weight: 700; line-height: 1.2; }
+  .panel .mlist li::before { display: none; }
+  .panel .mlist li > span:first-child { flex: 1; min-width: 0; }
+  .panel .mlist li small { margin-top: .2em; font-size: max(12px, .83em); font-weight: 400; line-height: 1.3; opacity: .82; }
+  .panel .mlist li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mlist .best { font-size: 10px; }
+  .mlist .pc-only { display: block; }
+  .panel .mlist .thumb { width: 4.5em; height: 3.7em; margin: 0; padding: .2em; border-radius: .7em; object-fit: contain; background: radial-gradient(circle at 50% 45%, rgba(249, 155, 67, .5), rgba(249, 155, 67, .12)); filter: none; }
+  .panel .mlist .thumb-photo { padding: 0; object-fit: cover; }
+  .panel[data-p="burgers"] .mlist { grid-template-columns: 1fr; }
+  .panel[data-p="burgers"] .mlist li { grid-column: auto; padding: .5em .7em .5em 1.1em; font-size: 1.25em; }
+  .panel[data-p="burgers"] .mlist .thumb { width: 6em; height: 4.4em; }
+  .panel[data-c="glaces"] .mlist:first-of-type { flex: none; }
+  .panel[data-c="glaces"] .mlist:first-of-type li { padding-block: .75em; }
+  .panel[data-c="cafes"] .mlist:first-of-type { flex: 5; } .panel[data-c="cafes"] .mlist:last-of-type { flex: 3; }
+  .panel .mlist-drinks li { transition: background .3s, box-shadow .3s; }
+  .panel .mlist-drinks li:hover { background: rgba(255, 241, 220, .13); }
+  .panel .mlist-drinks li.on { background: rgba(249, 155, 67, .2); box-shadow: inset 0 0 0 1.5px var(--honey); }
+
+  .fbox { margin-top: .5em; gap: .5em; }
+  .fbox div { padding: .6em .5em; border-radius: 1em; font-size: .86em; line-height: 1.3; }
+  .fbox b { font-size: 1.5em; margin-bottom: .1em; }
+  .panel[data-p="burgers"] .fbox { margin-top: .8em; }
+  .panel .panel-order { flex: none; margin-top: 1em; min-height: 0; gap: .6em; }
+  .panel .panel-order .btn { flex: 1; justify-content: center; min-height: max(40px, 2.9em); font-size: max(14px, 1em); white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1240px) { .carte-sub { display: none; } .carte-tabs button { padding: 0 14px; font-size: 14px; } }
+/* no sideways page scroll when motion is reduced: the row of cards scrolls by itself */
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) { .panels { width: auto; overflow-x: auto; } }
+.nw { white-space: nowrap; }
+/* short laptop screens (1366x768 with the browser bars): tighter rows, so nothing runs under the order buttons */
+@media (min-width: 901px) and (max-height: 740px) {
+  .carte-pin { padding: 72px 0 16px; gap: 10px; }
+  .panel > div:last-child { padding: 1.1em 1.5em 1.1em; }
+  .panel h3 { font-size: 2.2em; } .panel .sub { margin-bottom: .6em; }
+  .panel h4 { margin: .6em 0 .4em; } .panel .note { margin-top: .5em; }
+  .panel .mlist, .panel .mlist.cols { gap: .38em; }
+  .panel .mlist li { padding-block: .2em; }
+  .panel .mlist .thumb { width: 3.9em; height: 2.9em; }
+  .panel[data-p="burgers"] .mlist li { font-size: 1.12em; padding-block: .25em; } .panel[data-p="burgers"] .mlist .thumb { width: 5em; height: 3.5em; }
+  .panel .panel-order { margin-top: .7em; }
+}
+/* narrow PC windows: the header stays on one line */
+@media (min-width: 901px) { .nav nav a, .nav-cta .btn { white-space: nowrap; } .nav-cta, .nav .brand { flex: none; } }
+@media (min-width: 901px) and (max-width: 1180px) { .nav nav { gap: 16px; font-size: 15px; } .nav-cta { gap: 8px; } .nav-cta .btn { padding: 0 15px; } }
+@media (min-width: 901px) and (max-width: 1000px) { .nav nav { gap: 12px; font-size: 14px; } .nav-cta .btn { padding: 0 12px; font-size: 14px; } .nav .logo-script { width: 110px; } }
+@media (min-width: 901px) and (max-width: 1000px) {
+  .panel-order .lg { display: none; } .panel-order .sm { display: inline; }
+  .panel .panel-order { flex-wrap: nowrap; } .panel .panel-order .btn { padding: 0 10px; }
+  .panel .mlist .thumb { width: 3.2em; }
 }

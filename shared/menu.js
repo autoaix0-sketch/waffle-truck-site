@@ -76,7 +76,7 @@ export const desserts = {
 }
 
 export const glaces = {
-  note: 'Disponible à partir de 11h tous les jours.',
+  note: 'Disponible à partir de 11h.',
   parfums: ['Vanille', 'Chocolat', 'Fraise', 'Pistache', 'Café', 'Caramel', 'Coco'],
   scoopImg: ['boule-vanille', 'boule-chocolat', 'boule-fraise', 'boule-pistache', 'boule-cafe', 'boule-caramel', 'boule-coco'],
   formats: [{ name: '1 boule', price: '1,80 €' }, { name: '2 boules', price: '3,60 €' }, { name: '3 boules', price: '5,40 €' }],

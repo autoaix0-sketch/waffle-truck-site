@@ -25,6 +25,20 @@ SEEDS = {
 SCALE = 1   # the AI sheet is already 2x
 TEAS = ["bt-lacte", "bt-fruits-rouges", "bt-mangue", "bt-violet"]
 
+# 18 Dec 2026: stickers where a bit of checkerboard stayed stuck on the outside of the white border
+SPECKS = {"cup-6", "crepe-nutella", "bt-lacte", "bt-violet"}
+
+
+def scrape(part, rgb, depth=10):
+    """Eat dark, neutral pixels from the outside in. The white border stops it, and it never goes deeper than `depth`."""
+    dark = (rgb.max(2) < 205) & ((rgb.max(2) - rgb.min(2)) < 45)
+    near = ndi.distance_transform_edt(part) <= depth
+    reach = ndi.binary_propagation(~part, mask=~part | (dark & near))
+    kept = part & ~ndi.binary_dilation(reach & part, iterations=1)
+    lab2, _ = ndi.label(ndi.binary_opening(kept, iterations=3))
+    return lab2 == np.argmax(np.bincount(lab2.ravel())[1:]) + 1
+
+
 # AI upscale x2 of the sheet (Pixelcut, free tier: 4x needs Pro), 2048 x 2048: much less blur than our own resize
 im = Image.open("images/2026-11-27-stickers/sheet-ai-x2.jpg").convert("RGB")
 F = im.width // 1024           # seeds are in 1024-px sheet pixels
@@ -62,6 +76,8 @@ for name, (x, y) in SEEDS.items():
         part[:, right:] = False
     part = ndi.binary_fill_holes(part)
     part = ndi.binary_erosion(part, iterations=F)  # drop the dark fringe just outside the white border
+    if name in SPECKS:
+        part = scrape(part, a)
     mask = Image.fromarray((part * 255).astype(np.uint8)).resize(big.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.2))
     out = big.copy()
     out.putalpha(mask)

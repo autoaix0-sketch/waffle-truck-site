@@ -11,11 +11,11 @@ export function fillInfo() {
     a.setAttribute('aria-label', `Appeler le ${info.phone}`)
   })
   document.querySelectorAll('[data-address]').forEach((el) => {
-    el.innerHTML = `${info.address}<br>${info.city}<br><a href="tel:${info.tel}">${info.phone}</a>`
+    el.innerHTML = `${info.address}<br>${info.landmark ? `${info.landmark}<br>` : ''}${info.city}<br><a href="tel:${info.tel}">${info.phone}</a>`
   })
   document.querySelectorAll('[data-hours]').forEach((t) => {
     const today = new Date().getDay() // 0 = Sunday
-    const row = today === 0 ? 2 : today === 6 ? 1 : 0
+    const row = info.hours.findIndex((h) => h[2] === today)
     t.innerHTML = info.hours
       .map(([d, h], i) => `<tr${i === row ? ' class="today"' : ''}><th scope="row">${d}</th><td>${h}</td></tr>`)
       .join('')

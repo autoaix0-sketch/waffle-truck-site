@@ -12,7 +12,8 @@ const row = (name, sub = '', best = '', thumb = '') =>
 const fbox = (list) => `<div class="fbox">${list.map((f) => `<div class="${f.star ? 'star' : ''}"><b>${f.name}</b>${f.detail}</div>`).join('')}</div>`
 // 2 ways to order (17 Dec 2026): Uber Eats delivery + Heustach click & collect, named "à emporter" on the site
 // (KOS wanted French words). The burgers have their own Ovni Food page.
-const order = (ovni = false) => `<div class="panel-order"><a class="btn btn-uber btn-sm" data-uber target="_blank" rel="noopener">Commander sur Uber Eats</a><a class="btn btn-cc btn-sm" ${ovni ? 'data-cc-ovni' : 'data-cc'} target="_blank" rel="noopener">${ovni ? 'À emporter · Ovni Food' : 'Commander à emporter'}</a></div>`
+// .lg = desktop label, .sm = short phone label (18 Dec 2026: 2 buttons side by side on phone)
+const order = (ovni = false) => `<div class="panel-order"><a class="btn btn-uber btn-sm" data-uber target="_blank" rel="noopener"><span class="lg">Commander sur Uber Eats</span><span class="sm">Uber Eats</span></a><a class="btn btn-cc btn-sm" ${ovni ? 'data-cc-ovni' : 'data-cc'} target="_blank" rel="noopener">${ovni ? 'À emporter · Ovni Food' : '<span class="lg">Commander à emporter</span><span class="sm">À emporter</span>'}</a></div>`
 
 /* ---------- open / closed (Paris time) ---------- */
 function status() {
@@ -20,9 +21,18 @@ function status() {
     .formatToParts(new Date()).map((x) => [x.type, x.value]))
   const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday)
   const t = +p.hour * 60 + +p.minute
-  const open = day >= 1 && day <= 6 && t >= 660 && t < 1110
-  let txt = 'Ouvert aujourd’hui · jusqu’à 18h30'
-  if (!open) txt = day >= 1 && day <= 6 && t < 660 ? 'Fermé · ouvre à 11h' : day === 6 || day === 0 ? 'Fermé · ouvre lundi à 11h' : 'Fermé · ouvre demain à 11h'
+  // hours from shared/info.js (18 Dec 2026: 11h-22h Mon/Wed/Thu/Fri, 11h-18h30 Tue/Sat, closed Sunday)
+  const hm = (m) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`
+  const days = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
+  const today = info.schedule[day]
+  const open = !!today && t >= today[0] && t < today[1]
+  let txt = open ? `Ouvert · jusqu’à ${hm(today[1])}` : ''
+  if (!open && today && t < today[0]) txt = `Fermé · ouvre à ${hm(today[0])}`
+  else if (!open) {
+    let k = 1
+    while (!info.schedule[(day + k) % 7]) k++
+    txt = `Fermé · ouvre ${k === 1 ? 'demain' : days[(day + k) % 7]} à ${hm(info.schedule[(day + k) % 7][0])}`
+  }
   const el = $('[data-status]')
   el.classList.toggle('open', open); el.classList.toggle('closed', !open)
   $('[data-status-txt]').textContent = txt
@@ -152,25 +162,29 @@ cups()
 
 /* ---------- carte panels ---------- */
 const P = []
+// PC cards (18 Dec 2026): every dish has its small photo. Hidden on phone, where the cards stay short.
+const pcThumb = (src, alt, cls = '') => img(src, alt, `thumb pc-only ${cls}`)
+const bowlPics = { 'Crousty Riz': 'photo/ue-crousty-riz.webp', 'Crousty Frites': 'photo/ue-crousty-frites.webp' }
+const burgerPics = { 'Galaxie Kebab': 'cut/galaxie-kebab-hd.webp', 'Area 51': 'cut/area-51-hd.webp', 'Comète': 'cut/comete-hd.webp' }
 P.push(`<article class="panel" data-p="sale"><div class="art">${img('photo/ue-crousty-frites.webp', 'Crousty frites : frites maison, poulet crousty, sauce cheddar et sauce blanche', 'art-photo')}</div><div>
   <h3>La pause qui croustille</h3><p class="sub">Bowls &amp; sandwichs</p>
-  <ul class="mlist">${sandwiches.bowls.map((b) => row(b.name, b.note)).join('')}${row(nouveautesTv.saladeCaesar.name, nouveautesTv.saladeCaesar.desc, '', img(nouveautesTv.saladeCaesar.img, 'Salade Caesar : poulet croustillant, œuf, parmesan et croûtons', 'thumb'))}${sandwiches.items.filter((s) => s.name === 'Kebab').map((s) => row(s.name, s.desc)).join('')}${row(nouveautesTv.areaExpress.name, nouveautesTv.areaExpress.desc, '', img(nouveautesTv.areaExpress.img, 'Area Express : un sandwich pressé au fromage et ses frites', 'thumb'))}${row(sandwiches.kids.name, `${sandwiches.kids.desc} · ${nouveautesTv.moinsDe10ans}`, '', img('cut/menu-enfant.webp', 'Menu enfant : nuggets, frites, ketchup et boisson', 'thumb'))}</ul>
+  <ul class="mlist">${sandwiches.bowls.map((b) => row(b.name, b.note, '', bowlPics[b.name] ? pcThumb(bowlPics[b.name], '', 'thumb-photo') : '')).join('')}${row(nouveautesTv.saladeCaesar.name, nouveautesTv.saladeCaesar.desc, '', img(nouveautesTv.saladeCaesar.img, 'Salade Caesar : poulet croustillant, œuf, parmesan et croûtons', 'thumb'))}${sandwiches.items.filter((s) => s.name === 'Kebab').map((s) => row(s.name, s.desc, '', pcThumb('photo/ue-kebab.webp', '', 'thumb-photo'))).join('')}${row(nouveautesTv.areaExpress.name, nouveautesTv.areaExpress.desc, '', img(nouveautesTv.areaExpress.img, 'Area Express : un sandwich pressé au fromage et ses frites', 'thumb'))}${row(sandwiches.kids.name, `${sandwiches.kids.desc} · ${nouveautesTv.moinsDe10ans}`, '', img('cut/menu-enfant.webp', 'Menu enfant : nuggets, frites, ketchup et boisson', 'thumb'))}</ul>
   <h4>Kebab en formule</h4>${fbox(formulas.sandwich)}<p class="note">${formulas.dessertChoice}</p>${order()}</div></article>`)
 // 17 Dec 2026 (KOS: "animate those elements"): burgers slide in, get "pressed", then steam; desserts on a floating stage;
 // drinks as a deck of photo cards that turns by itself (see panelAnims() and drinkDeck() below)
 const burger = (src, alt) => `<div class="burger">${img(src, alt)}<i class="steam" aria-hidden="true"></i></div>`
 P.push(`<article class="panel" data-p="burgers"><div class="art"><div class="trio">${burger('cut/galaxie-kebab-hd.webp', 'Burger pressé Galaxie Kebab')}${burger('cut/area-51-hd.webp', 'Burger pressé Area 51, au fromage fondu')}${burger('cut/comete-hd.webp', 'Burger pressé Comète, au poulet croustillant')}</div></div><div>
   <h3>Burgers pressés</h3><p class="sub">Les burgers venus d'ailleurs · pain pressé</p>
-  <ul class="mlist">${ovnis.map((o) => row(o.name, o.desc)).join('')}</ul>${fbox(formulas.ovni)}${order(true)}</div></article>`)
+  <ul class="mlist">${ovnis.map((o) => row(o.name, o.desc, '', burgerPics[o.name] ? pcThumb(burgerPics[o.name], '') : '')).join('')}</ul>${fbox(formulas.ovni)}${order(true)}</div></article>`)
 P.push(`<article class="panel" data-p="desserts"><div class="art"><div class="stage">${img('cut/bw-nutella-bueno.webp', 'Bubble waffle Nutella Bueno Chantilly', 'st st-w1')}${img('cut/bw-nutella-banane.webp', 'Bubble waffle Nutella Banane', 'st st-w2')}${img('cut/churros-gobelet.webp', 'Churros au sucre dans un gobelet Waffle Truck, avec une sauce chocolat', 'st st-churros')}${img('cut/sticker/crepe-nutella.webp', 'Crêpe Nutella', 'st st-crepe')}</div></div><div>
   <h3>La pause ultra gourmande</h3><p class="sub">Waffles, churros, crêpes et beignets</p>
   <ul class="mlist">${row('Bubble Waffle', 'Base nature, chocolat ou matcha, à composer')}${nouveautesTv.waffles.map((w) => row(w.name)).join('')}${desserts.churros.map((c) => row(c.name)).join('')}${desserts.crepes.map((c) => row(c.name)).join('')}${row('Beignet', desserts.beignets.flavours.join(' · '), '', img('cut/beignets-v10.webp', 'Deux beignets, au Nutella et à l’abricot', 'thumb thumb-wide'))}${row('La Pause Café', desserts.pauseCafe.detail)}</ul>
   <p class="note">Suppléments au choix : Chantilly, Bueno, Banane</p>${order()}</div></article>`)
-P.push(`<article class="panel"><div class="art">${img('cut/glaces-coupes.webp', 'Coupes glacées Dame Blanche, sauce chocolat, et Fraise Melba, coulis de fraise, avec chantilly et biscuit', 'glaces-art')}</div><div>
+P.push(`<article class="panel" data-c="glaces"><div class="art">${img('cut/glaces-coupes.webp', 'Coupes glacées Dame Blanche, sauce chocolat, et Fraise Melba, coulis de fraise, avec chantilly et biscuit', 'glaces-art')}</div><div>
   <h3>Glaces</h3><p class="sub">${glaces.parfums.join(' · ')}</p>
   <ul class="mlist">${row('Boules de glace', '1, 2 ou 3 boules, les parfums de ton choix')}</ul>
   <h4>Coupes les plus vendues</h4><ul class="mlist cols">${glaces.coupes.map((c) => row(c.name, c.desc)).join('')}</ul><p class="note">${glaces.note}</p>${order()}</div></article>`)
-P.push(`<article class="panel"><div class="art">${img('cut/cafes-frappe-chocolat.webp', 'Frappé Waffle Truck et chocolat chaud Nutella, avec chantilly et filet de chocolat', 'cafes-art')}</div><div>
+P.push(`<article class="panel" data-c="cafes"><div class="art">${img('cut/cafes-frappe-chocolat.webp', 'Frappé Waffle Truck et chocolat chaud Nutella, avec chantilly et filet de chocolat', 'cafes-art')}</div><div>
   <h3>Cafés &amp; chocolats</h3><p class="sub">Pour la pause café, sur place ou à emporter</p>
   <ul class="mlist cols">${boissonsChaudes.cafes.map(([a, , t]) => row(a, '', t)).join('')}</ul>
   <h4>Chocolats chauds</h4><ul class="mlist">${boissonsChaudes.chocolats.map(([a, , t]) => row(a, '', t)).join('')}</ul>${order()}</div></article>`)
@@ -184,9 +198,100 @@ P.push(`<article class="panel" data-p="drinks"><div class="art"><div class="sdec
   </div><div class="sdots" data-sdots>${drinkCards.map((c) => `<button type="button" aria-label="Voir la photo : ${c.name}"></button>`).join('')}</div></div><div>
   <h3>Bubble tea &amp; boissons fraîches</h3><p class="sub">Base fruitée ou lactée · ${bubbleTea.sirops.length} sirops · perles fruitées ou tapioca</p>
   <ul class="mlist mlist-drinks">${row('Bubble tea', bubbleTea.formats.map((f) => `${f.name} ${f.size}`).join(' · '))}
-  ${boissonsFroides.map((d) => row(d.name, `${d.items}${d.prices.length > 1 ? ' · 35 cl / 75 cl' : ''}`)).join('')}
+  ${boissonsFroides.map((d) => row(d.name, `${d.items}${d.prices.length > 1 ? ' · <span class="nw">35 cl / 75 cl</span>' : ''}`)).join('')}
   ${row(biere.name, `${biere.desc} · ${biere.formats.map((f) => f.size).join(' / ')}`)}</ul><p class="note note-alcool">${biere.mention}</p>${order()}</div></article>`)
 $('[data-panels]').innerHTML = P.join('')
+
+/* ---------- phone: short menu cards (18 Dec 2026, KOS: "the box is so long") ----------
+   Each panel shows the start of its list; "Voir toute la catégorie" opens the rest. The order buttons stay visible.
+   Category buttons above the swipe row jump to a panel and follow the swipe. Desktop is not changed (CSS hides both). */
+let carteST = null            // the pinned sideways scroll on PC (set further down)
+let carteFollow = () => {}   // lights the category button of the card in the middle
+function phoneCarte() {
+  const panels = $$('.panel'), track = $('.panels')
+  const phone = matchMedia('(max-width: 900px)')
+  panels.forEach((p, i) => {
+    const txt = p.children[1], ord = $('.panel-order', txt)
+    const body = document.createElement('div')
+    body.className = 'pbody'
+    body.id = `pbody-${i}`
+    ;[...txt.children].filter((c) => c !== ord).forEach((c) => body.append(c))
+    txt.prepend(body)
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'pmore'
+    btn.setAttribute('aria-expanded', 'false')
+    btn.setAttribute('aria-controls', body.id)
+    btn.innerHTML = '<span>Voir toute la catégorie</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+    txt.insertBefore(btn, ord)
+    btn.addEventListener('click', () => {
+      const open = p.classList.toggle('open')
+      btn.setAttribute('aria-expanded', String(open))
+      btn.firstChild.textContent = open ? 'Réduire' : 'Voir toute la catégorie'
+      if (!open && p.getBoundingClientRect().top < 0) window.scrollTo({ top: scrollY + p.getBoundingClientRect().top - 90 })
+      ScrollTrigger.refresh()
+    })
+  })
+  // no button when the whole list already fits
+  const fit = () => panels.forEach((p) => {
+    if (p.classList.contains('open')) return
+    const b = $('.pbody', p)
+    p.classList.toggle('short', phone.matches && b.scrollHeight <= b.clientHeight + 4)
+  })
+  fit()
+  addEventListener('load', fit)
+  phone.addEventListener('change', fit)
+
+  // category buttons
+  const tabs = $('[data-tabs]')
+  const names = ['Salé', 'Burgers', 'Gourmand', 'Glaces', 'Cafés', 'Boissons']
+  tabs.innerHTML = panels.map((p, i) => `<button type="button" aria-controls="${p.id = `panel-${i}`}">${names[i] || p.querySelector('h3').textContent}</button>`).join('')
+  const btns = [...tabs.children]
+  const mark = (k) => btns.forEach((b, i) => b.setAttribute('aria-current', String(i === k)))
+  // moves only the button row. Never scrollIntoView() here: it cancels the smooth slide of the cards.
+  const showTab = (k) => {
+    const b = btns[k]
+    tabs.scrollLeft = b.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2
+  }
+  let goal = -1, goalT = 0
+  // PC: the cards move with the page scroll, so a button scrolls the page to the right place
+  const stepX = (i) => panels[i].offsetLeft - panels[0].offsetLeft
+  carteFollow = (x) => {
+    let k = 0
+    panels.forEach((_, i) => { if (Math.abs(stepX(i) - x) < Math.abs(stepX(k) - x)) k = i })
+    if (goal >= 0) { if (k === goal) goal = -1; return }
+    mark(k)
+  }
+  btns.forEach((b, i) => b.addEventListener('click', () => {
+    const p = panels[i]
+    goal = i // keep this button lit while the cards slide past the others
+    clearTimeout(goalT)
+    goalT = setTimeout(() => { goal = -1 }, 1200)
+    mark(i)
+    if (carteST) {
+      const y = Math.min(carteST.end, carteST.start + stepX(i))
+      if (lenis) lenis.scrollTo(y, { duration: 1 }); else window.scrollTo({ top: y })
+      return
+    }
+    showTab(i)
+    track.scrollTo({ left: p.offsetLeft - (track.clientWidth - p.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' })
+  }))
+  track.addEventListener('pointerdown', () => { goal = -1 }) // a swipe takes over
+  let raf = 0
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(() => {
+      const mid = track.scrollLeft + track.clientWidth / 2
+      let k = 0, best = Infinity
+      panels.forEach((p, i) => { const d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid); if (d < best) { best = d; k = i } })
+      if (goal >= 0) { if (k === goal) goal = -1; return }
+      mark(k)
+      showTab(k)
+    })
+  }, { passive: true })
+  mark(0)
+}
+phoneCarte()
 
 /* ---------- les chouchous : swipe deck ---------- */
 function deck() {
@@ -310,8 +415,8 @@ drinkDeck()
 function panelAnims() {
   if (reduced) return
   const sale = (p) => gsap.timeline()
-    .from($('.art-photo', p), { scale: 0.88, rotate: -4, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.6)' })
-    .from($$('.thumb', p), { scale: 0, rotate: -25, duration: 0.6, stagger: 0.12, ease: 'back.out(2.2)' }, 0.25)
+    .from($('.art-photo', p), innerWidth > 900 ? { scale: 1.18, autoAlpha: 0, duration: 1.1, ease: 'power3.out' } : { scale: 0.88, rotate: -4, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.6)' })
+    .from($$('.thumb', p), { scale: 0, rotate: -25, duration: 0.6, stagger: 0.08, ease: 'back.out(2.2)' }, 0.25)
     .to($$('.thumb', p), { keyframes: { rotate: [0, -8, 6, -3, 0] }, duration: 0.7, stagger: 0.12, ease: 'none' })
   const burgers = (p) => {
     const b = $$('.burger', p)
@@ -443,12 +548,15 @@ if (!reduced) {
   const mm = gsap.matchMedia()
   mm.add('(min-width: 901px)', () => {
     const track = $('.panels')
-    gsap.timeline({ scrollTrigger: { trigger: '.carte', start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), scrub: 0.6, pin: '.carte-pin', invalidateOnRefresh: true } })
-      .to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none' }, 0)
-      .to('.carte-progress span', { scaleX: 1, ease: 'none' }, 0)
+    const dist = () => track.scrollWidth - document.documentElement.clientWidth
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.carte', start: 'top top', end: () => '+=' + dist(), scrub: 0.6, pin: '.carte-pin', invalidateOnRefresh: true,
+      onUpdate: (st) => carteFollow(st.progress * dist()) } })
+      .to(track, { x: () => -dist(), ease: 'none' }, 0)
+    carteST = tl.scrollTrigger
     // slow tilt with the scroll, only for the panels without their own animation (glaces, cafés)
-    gsap.utils.toArray('.panel:not([data-p]) .art img').forEach((im) => gsap.fromTo(im, { rotate: -8, scale: 0.85 }, { rotate: 4, scale: 1.05, ease: 'none',
+    gsap.utils.toArray('.panel:not([data-p]) .art img').forEach((im) => gsap.fromTo(im, { rotate: -6, scale: 0.92 }, { rotate: 4, scale: 1.03, ease: 'none',
       scrollTrigger: { trigger: '.carte', start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), scrub: true } }))
+    return () => { carteST = null }
   })
   mm.add('(max-width: 900px)', () => {
     const track = $('.panels'), bar = $('.carte-progress span')
@@ -473,7 +581,7 @@ if (!reduced) {
     scrollTrigger: { trigger: '.lieu', start: 'top 90%', end: 'top 35%', scrub: 0.6 } })
 
   // new photo sections: soft fade-up
-  gsap.utils.toArray('.tcard, .galerie figure').forEach((el) => gsap.from(el, {
+  gsap.utils.toArray('.tcard').forEach((el) => gsap.from(el, {
     y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true },
   }))
 }

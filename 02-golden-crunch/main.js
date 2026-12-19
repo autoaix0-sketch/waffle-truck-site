@@ -13,7 +13,7 @@ function status() {
     .formatToParts(new Date()).map((x) => [x.type, x.value]))
   const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday)
   const t = +p.hour * 60 + +p.minute
-  // hours from shared/info.js (18 Dec 2026: 11h-22h Mon/Wed/Thu/Fri, 11h-18h30 Tue/Sat, closed Sunday)
+  // hours from shared/info.js (18 Dec 2026: 11h-22h, but 11h-18h30 on Tue/Sat; Sunday 11h-22h since 19 Dec 2026)
   const hm = (m) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`
   const days = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
   const today = info.schedule[day]

@@ -12,7 +12,7 @@ export const info = {
   rating: 4.3,
   reviews: 220,
   since: 2019,
-  // Opening hours given by KOS, 18 Dec 2026 (Sunday closed: confirmed by KOS).
+  // Opening hours given by KOS, 18 Dec 2026. Sunday 11h-22h: KOS, 19 Dec 2026 (before: closed).
   // [label, text, weekday (0 = Sunday)] ; schedule = opening minutes per weekday, used by the open/closed badge.
   hours: [
     ['Lundi', '11h – 22h', 1],
@@ -21,9 +21,9 @@ export const info = {
     ['Jeudi', '11h – 22h', 4],
     ['Vendredi', '11h – 22h', 5],
     ['Samedi', '11h – 18h30', 6],
-    ['Dimanche', 'Fermé', 0],
+    ['Dimanche', '11h – 22h', 0],
   ],
-  schedule: [null, [660, 1320], [660, 1110], [660, 1320], [660, 1320], [660, 1320], [660, 1110]],
+  schedule: [[660, 1320], [660, 1320], [660, 1110], [660, 1320], [660, 1320], [660, 1320], [660, 1110]],
   services: ['Sur place', 'À emporter', 'Livraison'],
   // Uber Eats store page, read 23 Nov 2026. Uber prices are higher than the kiosk: never show them here.
   uberEats: 'https://www.ubereats.com/fr/store/waffle-truck/DHx6ysFpVGKnBqg_wTnE5w',

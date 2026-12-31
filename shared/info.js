@@ -12,18 +12,18 @@ export const info = {
   rating: 4.3,
   reviews: 220,
   since: 2019,
-  // Opening hours given by KOS, 18 Dec 2026. Sunday 11h-22h: KOS, 19 Dec 2026 (before: closed).
-  // [label, text, weekday (0 = Sunday)] ; schedule = opening minutes per weekday, used by the open/closed badge.
+  // Opening hours given by KOS, 31 Dec 2026: 11h-18h from Monday to Saturday, closed on Sunday.
+  // [label, text, weekday (0 = Sunday)] ; schedule = opening minutes per weekday (null = closed), used by the open/closed badge.
   hours: [
-    ['Lundi', '11h – 22h', 1],
-    ['Mardi', '11h – 18h30', 2],
-    ['Mercredi', '11h – 22h', 3],
-    ['Jeudi', '11h – 22h', 4],
-    ['Vendredi', '11h – 22h', 5],
-    ['Samedi', '11h – 18h30', 6],
-    ['Dimanche', '11h – 22h', 0],
+    ['Lundi', '11h – 18h', 1],
+    ['Mardi', '11h – 18h', 2],
+    ['Mercredi', '11h – 18h', 3],
+    ['Jeudi', '11h – 18h', 4],
+    ['Vendredi', '11h – 18h', 5],
+    ['Samedi', '11h – 18h', 6],
+    ['Dimanche', 'Fermé', 0],
   ],
-  schedule: [[660, 1320], [660, 1320], [660, 1110], [660, 1320], [660, 1320], [660, 1320], [660, 1110]],
+  schedule: [null, [660, 1080], [660, 1080], [660, 1080], [660, 1080], [660, 1080], [660, 1080]],
   services: ['Sur place', 'À emporter', 'Livraison'],
   // Uber Eats store page, read 23 Nov 2026. Uber prices are higher than the kiosk: never show them here.
   uberEats: 'https://www.ubereats.com/fr/store/waffle-truck/DHx6ysFpVGKnBqg_wTnE5w',
@@ -31,7 +31,7 @@ export const info = {
   // and Ovni Food for the pressed burgers (980 Bd St-Vincent-de-Paul). Both checked: they load (HTTP 200).
   clickCollect: 'https://heustach.fr/saint-paul-les-dax/40990/waffle-truck/',
   clickCollectOvni: 'https://heustach.fr/saint-paul-les-dax/40990/ovni-food/',
-  delivery: '12h – 21h45',
+  delivery: '12h – 17h45',
   tickets: ['Ticket Restaurant', 'Swile', 'UpDéjeuner', 'Bimpli'],
   // given by KOS, 20 Nov 2026
   socials: [
